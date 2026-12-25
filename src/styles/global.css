@@ -1,2 +1,9 @@
 @import 'tailwindcss';
 @plugin '@tailwindcss/typography';
+
+.emdash-iframe,
+.emdash-iframe iframe,
+iframe[data-emdash-html-block] {
+    background: transparent;
+    color-scheme: normal;
+}
