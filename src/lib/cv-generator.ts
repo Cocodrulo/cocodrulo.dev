@@ -461,14 +461,14 @@ export async function generateCVPdf(
         console.error('Error fetching projects:', e)
     }
 
-    const hasExplicitProjectFilter = rawProjectEntries.some(
-        (p: any) => isTruthy(p.data?.show_in_cv) || isTruthy(p.data?.featured),
+    const hasExplicitProjectFilter = rawProjectEntries.some((p: any) =>
+        isTruthy(p.data?.show_in_cv),
     )
     const projects = rawProjectEntries
         .filter((p: any) => {
             const data = p.data || {}
             if (hasExplicitProjectFilter) {
-                return isTruthy(data.show_in_cv) || isTruthy(data.featured)
+                return isTruthy(data.show_in_cv)
             }
             return (
                 data.show_in_cv !== false &&
@@ -504,16 +504,14 @@ export async function generateCVPdf(
         console.error('Error fetching certificates:', e)
     }
 
-    const hasExplicitCertFilter = rawCertEntries.some(
-        (c: any) => isTruthy(c.data?.show_in_cv) || isTruthy(c.data?.featured),
+    const hasExplicitCertFilter = rawCertEntries.some((c: any) =>
+        isTruthy(c.data?.show_in_cv),
     )
     const certificates = rawCertEntries
         .filter((c: any) => {
             const certData = c.data || {}
             if (hasExplicitCertFilter) {
-                return (
-                    isTruthy(certData.show_in_cv) || isTruthy(certData.featured)
-                )
+                return isTruthy(certData.show_in_cv)
             }
             return (
                 certData.show_in_cv !== false &&
